@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="د افغان زده‌کوونکو لپاره تایید شوي نړیوال سکالرشپونه — تمویل، شرطونه، وروستۍ نېټې او رسمي لینکونه په پښتو ژبه." />
+    <meta name="description" content="د افغان زده‌کوونکو لپاره تایید شوي نړیوال سکالرشپونه — د هر سکالرشپ بشپړ جزئیات: تمویل، شرطونه، اړین اسناد، د غوښتنې ګامونه، وروستۍ نېټې او رسمي لینکونه په پښتو ژبه." />
     <link rel="icon" href="data:," />
     <title>افغان سکالرشپونه — د افغان زده‌کوونکو لپاره نړیوال فرصتونه</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -69,9 +69,15 @@
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
       .wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
 
-      /* ---------- Hero ---------- */
+      /* ---------- Hero + nav ---------- */
       .hero { background: var(--teal-deep); color: #f5efe2; overflow: hidden; }
-      .hero-inner { display: grid; grid-template-columns: 1.05fr .95fr; gap: 28px; align-items: center; padding-top: 44px; }
+      .site-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 16px; }
+      .site-nav .brand { font-family: "Noto Kufi Arabic", sans-serif; font-weight: 800; font-size: 1.12rem; color: #f5efe2; }
+      .site-nav .brand span { color: #f0b64a; }
+      .nav-links { display: flex; flex-wrap: wrap; gap: 4px; }
+      .nav-links a { color: #d9e4da; text-decoration: none; font-family: "Noto Kufi Arabic", sans-serif; font-size: .94rem; font-weight: 600; padding: 6px 12px; border-radius: 9px; }
+      .nav-links a:hover { background: rgba(255,255,255,.12); color: #fff; }
+      .hero-inner { display: grid; grid-template-columns: 1.05fr .95fr; gap: 28px; align-items: center; padding-top: 30px; }
       .hero h1 { font-size: clamp(1.9rem, 4.6vw, 3rem); font-weight: 800; margin: 0 0 10px; }
       .hero h1 .accent { color: #f0b64a; }
       .hero p.lede { font-size: 1.13rem; color: #d9e4da; margin: 0 0 22px; max-width: 34em; }
@@ -91,7 +97,7 @@
       .hero-img { align-self: end; }
       .hero-img img { display: block; width: 100%; height: auto; border-radius: 20px 20px 0 0; box-shadow: 0 -6px 40px rgba(0,0,0,.25); }
       @media (max-width: 760px) {
-        .hero-inner { grid-template-columns: 1fr; padding-top: 30px; }
+        .hero-inner { grid-template-columns: 1fr; padding-top: 22px; }
         .hero-img { margin: 0 -18px; }
         .hero-img img { border-radius: 0; }
       }
@@ -112,7 +118,7 @@
         border-radius: 999px; padding: 6px 16px; font-family: "Noto Kufi Arabic", sans-serif; font-size: .92rem; font-weight: 600; cursor: pointer;
       }
       .chip[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
-      .chip:focus-visible, .btn:focus-visible, select:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+      .chip:focus-visible, .btn:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
       select.level-select {
         border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
         border-radius: 12px; padding: 8px 12px; font: inherit; font-size: .98rem;
@@ -123,6 +129,7 @@
       .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
       .section-head h2 { font-size: 1.45rem; margin: 0; }
       .section-head p { margin: 0; color: var(--ink-faint); font-size: .98rem; }
+      .section-intro { color: var(--ink-soft); margin: -6px 0 18px; max-width: 52em; }
 
       /* ---------- Cards ---------- */
       .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
@@ -140,6 +147,7 @@
       .badge-level { background: var(--surface-2); color: var(--ink-soft); }
       .badge-full { background: var(--green-soft); color: var(--green); }
       .badge-partial { background: var(--amber-soft); color: var(--amber); }
+      .badge-women { background: var(--red-soft); color: var(--red); }
       .countdown { font-family: "Noto Kufi Arabic", sans-serif; font-weight: 700; font-size: .9rem; border-radius: 10px; padding: 4px 12px; white-space: nowrap; background: var(--surface-2); color: var(--ink-soft); }
       .countdown.urgent { background: var(--red-soft); color: var(--red); }
       .countdown.soon { background: var(--amber-soft); color: var(--amber); }
@@ -154,21 +162,60 @@
       .official-link:hover { border-color: var(--teal); color: var(--teal); }
       .empty { text-align: center; color: var(--ink-faint); padding: 44px 16px; background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); }
 
+      /* ---------- How to apply guide ---------- */
+      .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+      .step-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+      .step-num { width: 40px; height: 40px; border-radius: 50%; background: var(--teal); color: #fff; font-family: "Noto Kufi Arabic", sans-serif; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+      .step-card h3 { margin: 0 0 6px; font-size: 1.06rem; }
+      .step-card p { margin: 0; color: var(--ink-soft); font-size: .97rem; }
+
+      /* ---------- FAQ ---------- */
+      .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 2px 18px; margin-bottom: 10px; }
+      .faq summary { font-family: "Noto Kufi Arabic", sans-serif; font-weight: 700; font-size: 1.02rem; cursor: pointer; padding: 8px 0; display: flex; align-items: center; }
+      .faq details p { color: var(--ink-soft); margin: 0 0 14px; }
+
       /* ---------- Detail dialog ---------- */
       dialog {
         border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--ink);
-        max-width: 680px; width: calc(100% - 28px); padding: 0; box-shadow: 0 24px 70px rgba(0,0,0,.3);
+        max-width: 720px; width: calc(100% - 28px); padding: 0; box-shadow: 0 24px 70px rgba(0,0,0,.3);
       }
       dialog::backdrop { background: rgba(10, 20, 17, .55); }
-      .dialog-body { padding: 26px 26px 22px; max-height: 82vh; overflow-y: auto; }
+      .dialog-body { padding: 26px 26px 22px; max-height: 84vh; overflow-y: auto; }
       .dialog-body h3 { font-size: 1.35rem; margin: 0 0 4px; padding-left: 44px; }
-      .dialog-close { position: sticky; top: 0; float: left; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-size: 1.15rem; cursor: pointer; line-height: 1; }
-      .dialog-body h4 { font-family: "Noto Kufi Arabic", sans-serif; font-size: 1.02rem; margin: 20px 0 6px; color: var(--teal); }
+      .dialog-close { position: sticky; top: 0; float: left; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-size: 1.15rem; cursor: pointer; line-height: 1; z-index: 2; }
+      .dialog-body h4 { font-family: "Noto Kufi Arabic", sans-serif; font-size: 1.04rem; margin: 22px 0 8px; color: var(--teal); }
       .dialog-body p, .dialog-body li { color: var(--ink-soft); }
-      .dialog-body ul { margin: 0; padding-right: 20px; }
+      .dialog-body ul, .dialog-body ol { margin: 0; }
+      .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; background: var(--surface-2); border-radius: 14px; padding: 14px 16px; margin-top: 14px; }
+      @media (max-width: 480px) { .facts { grid-template-columns: 1fr; } }
+      .facts .fact-label { display: block; font-family: "Noto Kufi Arabic", sans-serif; font-size: .82rem; color: var(--ink-faint); }
+      .facts .fact-value { font-weight: 600; }
+      .check-list { list-style: none; padding: 0; display: grid; gap: 7px; }
+      .check-list li { position: relative; padding-right: 28px; }
+      .check-list li::before { content: "✓"; position: absolute; right: 0; top: 0; color: var(--green); font-weight: 700; font-family: "Noto Kufi Arabic", sans-serif; }
+      .doc-list { padding-right: 20px; display: grid; gap: 5px; }
+      .apply-steps { padding-right: 22px; display: grid; gap: 8px; }
+      .apply-steps li::marker { font-family: "Noto Kufi Arabic", sans-serif; font-weight: 700; color: var(--teal); }
       .dialog-body .warn { background: var(--amber-soft); border-radius: 12px; padding: 12px 16px; color: var(--ink); margin-top: 16px; }
       .dialog-body .warn p { color: var(--ink); margin: 0; }
+      .tg-note { background: var(--teal-soft); border-radius: 14px; padding: 14px 16px; margin-top: 18px; display: flex; gap: 12px; align-items: flex-start; }
+      .tg-note svg { flex: 0 0 auto; margin-top: 5px; color: var(--teal); }
+      .tg-note p { margin: 0; color: var(--ink); }
+      .tg-note a { font-family: "Noto Kufi Arabic", sans-serif; font-weight: 700; }
       .dialog-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+      .dialog-actions .btn { flex: 1 1 220px; justify-content: center; }
+
+      .cat-row { margin-bottom: 12px; }
+      .cat-row .cat-chip { font-size: .98rem; padding: 8px 18px; }
+
+      /* ---------- Guidance articles ---------- */
+      .guide-article { margin-bottom: 12px; }
+      .guide-article details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 2px 20px; box-shadow: var(--shadow); }
+      .guide-article summary { font-family: "Noto Kufi Arabic", sans-serif; font-weight: 700; font-size: 1.05rem; cursor: pointer; padding: 10px 0; display: flex; align-items: center; }
+      .guide-body { color: var(--ink-soft); padding-bottom: 16px; }
+      .guide-body p { margin: 0 0 10px; }
+      .guide-body ul, .guide-body ol { margin: 0 0 10px; padding-right: 22px; display: grid; gap: 6px; }
+      .guide-body strong { color: var(--ink); }
 
       /* ---------- Follow / footer ---------- */
       .follow { margin: 40px 0 0; background: var(--teal-deep); color: #f5efe2; border-radius: 22px; padding: 30px 28px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
@@ -185,13 +232,25 @@
   <body>
 
     <header class="hero">
+      <div class="wrap">
+        <nav class="site-nav" aria-label="اصلي لارښود">
+          <span class="brand">افغان <span>سکالرشپونه</span></span>
+          <div class="nav-links">
+            <a href="#list">فرصتونه</a>
+            <a href="#guide">د غوښتنې لارښود</a>
+            <a href="#guidance">لارښوونې</a>
+            <a href="#faq">عامې پوښتنې</a>
+            <a href="https://t.me/AfghanOpportunities24" target="_blank" rel="noopener">ټیلیګرام چینل</a>
+          </div>
+        </nav>
+      </div>
       <div class="wrap hero-inner">
         <div>
           <h1>د افغان زده‌کوونکو لپاره <span class="accent">نړیوال سکالرشپونه</span></h1>
-          <p class="lede">تایید شوي سکالرشپونه په پښتو ژبه — تمویل، شرطونه، وروستۍ نېټې او رسمي لینکونه. هر فرصت د رسمي سرچینې څخه کتل شوی، تر څو په ډاډ سره غوښتنه وکړئ.</p>
+          <p class="lede">د هر سکالرشپ بشپړ جزئیات په پښتو ژبه — تمویل څه پوښي، څوک غوښتنه کولی شي، کوم اسناد پکار دي او ګام په ګام څنګه غوښتنه کېږي. هر فرصت د رسمي سرچینې څخه کتل شوی، تر څو په ډاډ سره غوښتنه وکړئ.</p>
           <div class="hero-stats">
-            <span class="stat"><b id="stat-count">۵</b> پرانیستي فرصتونه</span>
-            <span class="stat"><b>۳</b> هېوادونه او سیمې</span>
+            <span class="stat"><b id="stat-count">۶</b> پرانیستي فرصتونه</span>
+            <span class="stat"><b>۴</b> هېوادونه او سیمې</span>
             <span class="stat">وروستی تازه‌والی: <b>۱ ډسمبر ۲۰۲۶</b></span>
           </div>
           <div class="hero-cta">
@@ -209,6 +268,16 @@
     </header>
 
     <div class="toolbar">
+      <div class="wrap">
+        <div class="chips cat-row" role="group" aria-label="د کټګورۍ له مخې فلټر">
+          <button class="chip cat-chip" data-cat="all" aria-pressed="true">ټول فرصتونه</button>
+          <button class="chip cat-chip" data-cat="scholarship" aria-pressed="false">سکالرشپونه</button>
+          <button class="chip cat-chip" data-cat="fellowship" aria-pressed="false">فیلوشپونه</button>
+          <button class="chip cat-chip" data-cat="conference" aria-pressed="false">کنفرانسونه</button>
+          <button class="chip cat-chip" data-cat="internship" aria-pressed="false">انټرنشپونه او روزنې</button>
+          <button class="chip cat-chip" data-cat="job" aria-pressed="false">دندې</button>
+        </div>
+      </div>
       <div class="wrap toolbar-row">
         <div class="search-box">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
@@ -217,6 +286,7 @@
         <div class="chips" role="group" aria-label="د هېواد له مخې فلټر">
           <button class="chip" data-country="all" aria-pressed="true">ټول هېوادونه</button>
           <button class="chip" data-country="uk" aria-pressed="false">انګلستان</button>
+          <button class="chip" data-country="usa" aria-pressed="false">امریکا او کاناډا</button>
           <button class="chip" data-country="france" aria-pressed="false">فرانسه</button>
           <button class="chip" data-country="europe" aria-pressed="false">اروپا</button>
         </div>
@@ -235,11 +305,123 @@
           <h2 id="list-heading">پرانیستي سکالرشپونه</h2>
           <p id="result-count" aria-live="polite"></p>
         </div>
+        <p class="section-intro">په هر کارت کې «بشپړ جزئیات» کېکاږئ، تر څو د هغه سکالرشپ په اړه هر څه ولولئ: تمویل څه پوښي، شرطونه، اړین اسناد او د غوښتنې ګامونه. په ټیلیګرام او فیسبوک کې یوازې لنډ خبر خپرېږي — بشپړ معلومات همېشه دلته وي.</p>
         <div class="grid" id="grid"></div>
         <div class="empty" id="empty" hidden>
-          <p style="margin:0 0 6px"><strong>هېڅ فرصت ونه موندل شو.</strong></p>
-          <p style="margin:0">لټون یا فلټر بدل کړئ — یا زموږ ټیلیګرام چینل کې نوي فرصتونه وګورئ، هلته هره ورځ تازه سکالرشپونه خپرېږي.</p>
+          <p style="margin:0 0 6px"><strong id="empty-title">هېڅ فرصت ونه موندل شو.</strong></p>
+          <p style="margin:0" id="empty-text">لټون یا فلټر بدل کړئ — یا زموږ ټیلیګرام چینل کې نوي فرصتونه وګورئ، هلته هره ورځ تازه فرصتونه خپرېږي.</p>
         </div>
+      </section>
+
+      <section id="guide" aria-labelledby="guide-heading">
+        <div class="section-head">
+          <h2 id="guide-heading">څنګه غوښتنه وکړو؟ — په ۴ ګامونو کې</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">۱</div>
+            <h3>خپل سکالرشپ وټاکئ</h3>
+            <p>پورته لست کې د هېواد او کچې له مخې فلټر کړئ، د هر سکالرشپ بشپړ جزئیات ولولئ او هغه وټاکئ چې ستاسو له رشتې او شرطونو سره سم وي.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">۲</div>
+            <h3>اسناد وختي چمتو کړئ</h3>
+            <p>ټرانسکرېپټ، پاسپورټ، د ژبې سند او سپارښتنې لیکونه تر ټولو ډېر وخت نیسي — د وروستۍ نېټې څخه اونۍ مخکې یې چمتو کړئ.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">۳</div>
+            <h3>یوازې په رسمي پاڼه کې غوښتنه وکړئ</h3>
+            <p>غوښتنه یوازې د سکالرشپ په رسمي پاڼه کې کېږي، چې لینک یې په هر جزئیاتو کې شته. هېڅکله چا ته د سکالرشپ په نوم پیسې مه ورکوئ — رښتیني سکالرشپونه له زده‌کوونکي پیسې نه اخلي.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">۴</div>
+            <h3>پایلې او نوي فرصتونه تعقیب کړئ</h3>
+            <p>په ټیلیګرام چینل کې یو ځای شئ، تر څو د پایلو اعلان او نوي فرصتونه په وخت درورسېږي او هېڅ وروستۍ نېټه درڅخه پاتې نه شي.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="faq" aria-labelledby="faq-heading">
+        <div class="section-head">
+          <h2 id="faq-heading">عامې پوښتنې</h2>
+        </div>
+        <details>
+          <summary>ایا د دې سکالرشپونو لپاره غوښتنه وړیا ده؟</summary>
+          <p>هو. په دې پاڼه کې ټول سکالرشپونه د رسمي پوهنتونونو او بنسټونو دي. ځینې پوهنتونونه د غوښتنلیک کوچنی فیس لري، خو هغه یوازې پخپله پوهنتون ته په رسمي پاڼه کې ورکول کېږي. که څوک درڅخه د سکالرشپ په نوم په شخصي توګه پیسې وغواړي، هغه درغلي ده — هېڅکله یې مه ورکوئ.</p>
+        </details>
+        <details>
+          <summary>ایا افغانان دې سکالرشپونو ته غوښتنه کولی شي؟</summary>
+          <p>هو — په دې لست کې ټول سکالرشپونه افغانانو ته پرانیستي دي. هر سکالرشپ خپل شرطونه لري (کچه، رشته، عمر یا ژبه)؛ بشپړ شرطونه د هغه سکالرشپ په جزئیاتو کې ولولئ او په رسمي پاڼه کې یې بیا وګورئ.</p>
+        </details>
+        <details>
+          <summary>ایا د انګلیسي ژبې سند (IELTS یا TOEFL) اړین دی؟</summary>
+          <p>ډېری پروګرامونه یې غواړي، خو اړینه نمره او د ازموینې ډول د پوهنتون او کورس له مخې توپیر لري. کره شرط له رسمي پاڼې څخه وګورئ او ازموینه وختي ورکړئ، ځکه پایلې او نوم‌لیکنه وخت نیسي.</p>
+        </details>
+        <details>
+          <summary>نوي سکالرشپونه څنګه ژر ترلاسه کړم؟</summary>
+          <p>زموږ ټیلیګرام چینل <a href="https://t.me/AfghanOpportunities24" target="_blank" rel="noopener">@AfghanOpportunities24</a> کې یو ځای شئ — هره ورځ سهار او ماښام نوي تایید شوي فرصتونه هلته خپرېږي، او د هر یوه بشپړ جزئیات دلته په ویبپاڼه کې موندل کېږي.</p>
+        </details>
+      </section>
+
+      <section id="guidance" aria-labelledby="guidance-heading">
+        <div class="section-head">
+          <h2 id="guidance-heading">لارښوونې — د بریالۍ غوښتنې لپاره</h2>
+        </div>
+        <p class="section-intro">لنډې عملي لارښوونې چې د هر سکالرشپ، فیلوشپ او روزنیز پروګرام په غوښتنه کې درسره مرسته کوي. هره لارښوونه پرانیزئ او په دقت یې ولولئ.</p>
+
+        <article class="guide-article">
+          <details>
+            <summary>څنګه سکالرشپ ته غوښتنه وکړو؟ — له پیل څخه تر سپارلو پورې</summary>
+            <div class="guide-body">
+              <p>ډېری غوښتنې د پوهې د کمښت له امله نه، د بې‌نظمۍ او وروستۍ شېبې بېړې له امله ناکامېږي. دا ترتیب تعقیب کړئ:</p>
+              <ol>
+                <li><strong>لومړی ځان وپېژنئ:</strong> خپله رشته، کچه (ماسټري/دوکتورا) او هغه هېوادونه ولیکئ چې غواړئ هلته زده‌کړه وکړئ.</li>
+                <li><strong>سکالرشپ وټاکئ:</strong> په دې پاڼه کې د هېواد او کچې له مخې فلټر کړئ او د هر سکالرشپ بشپړ جزئیات ولولئ — په ځانګړي ډول شرطونه او وروستۍ نېټه.</li>
+                <li><strong>اصلي شرطونه وګورئ:</strong> په رسمي پاڼه کې تایید کړئ چې تاسو ټول شرطونه پوره کوئ (عمر، نمرې، ژبه، رشته).</li>
+                <li><strong>اسناد وختي چمتو کړئ:</strong> ټرانسکرېپټ، د ژبې ازموینه او سپارښتنې لیکونه اونۍ وخت نیسي — د وروستۍ نېټې څخه لږ تر لږه یوه میاشت مخکې پیل وکړئ.</li>
+                <li><strong>غوښتنلیک په ارامۍ ډک کړئ:</strong> هره برخه دوه ځله وګورئ؛ نوم او نېټې مو باید په ټولو اسنادو کې یو شان وي.</li>
+                <li><strong>له وروستۍ نېټې مخکې وسپارئ:</strong> وروستۍ ورځ مه پرېږدئ — ویبپاڼې ګڼه ګوڼه کېږي او انټرنېټ پرې کېدای شي. له سپارلو وروسته د تایید ایمیل یا شمېره وساتئ.</li>
+              </ol>
+              <p>یادونه: غوښتنه یوازې د سکالرشپ په رسمي پاڼه کې کېږي. هېڅ باوري سکالرشپ له تاسو څخه د منځګړي له لارې پیسې نه غواړي.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="guide-article">
+          <details>
+            <summary>کوم اسناد پکار دي؟ — بشپړ چیک‌لست</summary>
+            <div class="guide-body">
+              <p>نږدې ټول سکالرشپونه دا اسناد غواړي. هر یو یې له وخت مخکې چمتو کړئ، تر څو د کوم سکالرشپ په اعلانولو کې بېړه ونه کړئ:</p>
+              <ul>
+                <li><strong>پاسپورټ:</strong> لږ تر لږه ۶ میاشتې اعتبار ولري. که پاسپورټ نه لرئ، همدا نن یې غوښتنه وکړئ — دا تر ټولو وخت نیونکی سند دی.</li>
+                <li><strong>سندونه او ټرانسکرېپټونه:</strong> د لیسانس (او ماسټري، که لرئ) سند او نمرې، په انګلیسي ژباړې سره که پوهنتون یې غواړي.</li>
+                <li><strong>CV / رزومه:</strong> زده‌کړې، کاري تجربه، مهارتونه او لاسته راوړنې — لنډه او روښانه (معمولاً ۲ پاڼې).</li>
+                <li><strong>د هڅونې لیک (Motivation Letter):</strong> ولې دا رشته، ولې دا پوهنتون، او له زده‌کړو وروسته مو پلان څه دی.</li>
+                <li><strong>سپارښتنې لیکونه:</strong> معمولاً دوه — له استادانو یا کاري مشرانو څخه. هغوی ته وختي ووایئ او خپل CV ورکړئ، تر څو ښه لیک ولیکي.</li>
+                <li><strong>د ژبې سند:</strong> IELTS یا TOEFL (یا د هغه هېواد ژبه) — ازموینه او پایلې وخت نیسي، مه یې ځنډوئ.</li>
+                <li><strong>د څېړنې وړاندیز (Research Proposal):</strong> یوازې د دوکتورا او څېړنیزو پروګرامونو لپاره.</li>
+              </ul>
+              <p>د هر سند سکین په ښه کیفیت په یوه فولډر کې وساتئ او نومونه یې روښانه کړئ (لکه Passport.pdf، Transcript.pdf) — په هر غوښتنلیک کې به درته پکار شي.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="guide-article">
+          <details>
+            <summary>د هڅونې لیک (Motivation Letter) څنګه ولیکو چې اغېز وکړي؟</summary>
+            <div class="guide-body">
+              <p>د هڅونې لیک ستاسو یوازینی فرصت دی چې له نومرو هاخوا خپل ځان وښیئ. ښه لیک معمولاً ۱-۲ پاڼې وي او دا جوړښت لري:</p>
+              <ol>
+                <li><strong>پیاوړی پیل:</strong> په یوه روښانه جمله کې ووایئ چې څوک یاست او ولې همدا پروګرام غواړئ. له کلیشه پیلونو (لکه «له ماشومتوبه مې خوب و…») ډډه وکړئ.</li>
+                <li><strong>ستاسو کیسه:</strong> خپلې زده‌کړې او تجربې له پروګرام سره ونښلوئ — کوم درس، کار یا ستونزې تاسو دې رشتې ته راوستئ؟</li>
+                <li><strong>ولې دا پوهنتون؟</strong> مشخص شئ: د هغه پوهنتون کوم کورس، استاد یا څېړنیز مرکز ستاسو له موخو سره سم دی. دا برخه د هر پوهنتون لپاره جلا بدلوئ.</li>
+                <li><strong>راتلونکی پلان:</strong> له فراغت وروسته به څه کوئ او دا زده‌کړې به ستاسو ټولنې ته څنګه ګټه ورسوي؟ سکالرشپونه په هغو خلکو پانګونه کوي چې بېرته خپل هېواد ته خدمت کوي.</li>
+                <li><strong>لنډ او روښانه پای:</strong> خپله ژمنتیا تکرار کړئ او د فرصت لپاره مننه وکړئ.</li>
+              </ol>
+              <p>عملي لارښوونې: لیک په خپله ولیکئ (له انټرنېټ څخه یې مه کاپي کوئ — ټاکونکي یې پېژني)، د املا تېروتنې سمې کړئ، او له سپارلو مخکې یې یو بل کس ته د لوستلو لپاره ورکړئ.</p>
+            </div>
+          </details>
+        </article>
       </section>
 
       <div class="follow">
@@ -276,15 +458,28 @@
         <div class="badges" id="d-badges" style="margin-bottom:10px"></div>
         <h3 id="d-title"></h3>
         <p id="d-org" style="margin:0;color:var(--ink-faint)"></p>
-        <h4>تمویل</h4>
-        <p id="d-funding" style="margin:0"></p>
+        <div class="facts" id="d-facts"></div>
+        <h4>کتنه — دا سکالرشپ څه دی؟</h4>
+        <p id="d-overview" style="margin:0"></p>
+        <h4>تمویل څه پوښي؟</h4>
+        <ul class="check-list" id="d-covers"></ul>
+        <p id="d-funding-note" style="margin:8px 0 0"></p>
         <h4>څوک غوښتنه کولی شي؟</h4>
-        <p id="d-who" style="margin:0"></p>
-        <h4>شرطونه او جزئیات</h4>
-        <ul id="d-points"></ul>
+        <p id="d-who" style="margin:0 0 8px"></p>
+        <ul class="check-list" id="d-elig"></ul>
+        <h4>اړین اسناد</h4>
+        <ul class="doc-list" id="d-docs"></ul>
+        <h4>څنګه غوښتنه وکړو؟ — ګام په ګام</h4>
+        <ol class="apply-steps" id="d-steps"></ol>
         <h4>وروستۍ نېټه</h4>
         <p id="d-deadline" style="margin:0"></p>
+        <h4>نور مهم ټکي</h4>
+        <ul class="doc-list" id="d-points"></ul>
         <div class="warn" id="d-warn" hidden><p id="d-warn-text"></p></div>
+        <div class="tg-note">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.8 19c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-7.9c.4-.3-.1-.5-.6-.2L7.6 13.2 2.9 11.7c-1-.3-1-1 .2-1.5l18.3-7c.8-.3 1.6.2 1.5 1.2Z"/></svg>
+          <p>د دې سکالرشپ او نورو نویو فرصتونو په اړه هره ورځ تازه معلومات زموږ په ټیلیګرام چینل کې خپرېږي. <a href="https://t.me/AfghanOpportunities24" target="_blank" rel="noopener">په ټیلیګرام چینل کې یو ځای شئ</a> تر څو هېڅ نېټه او خبرتیا درڅخه پاتې نه شي.</p>
+        </div>
         <div class="dialog-actions">
           <a class="btn btn-teal" id="d-official" href="#" target="_blank" rel="noopener">رسمي پاڼه پرانیزئ او غوښتنه وکړئ</a>
           <a class="btn btn-ghost" style="color:var(--teal);border-color:var(--line)" href="https://t.me/AfghanOpportunities24" target="_blank" rel="noopener">په ټیلیګرام کې تعقیب کړئ</a>
@@ -305,12 +500,40 @@
           deadlineDate: "2026-12-08",
           deadlineText: "د کورس له مخې: ۸ ډسمبر ۲۰۲۶ یا ۶ جنوري ۲۰۲۷، د شپې ۱۱:۵۹ د بریتانیا وخت",
           summary: "په کمبریج پوهنتون کې خپله ماسټري یا دوکتورا په بشپړ سکالرشپ سره وکړئ — د نړۍ له تر ټولو سیالي‌لرونکو سکالرشپونو څخه یو.",
-          funding: "د پوهنتون بشپړ فیس + هر کال £23,152 د ژوند لګښت لپاره (۱۲ میاشتې، د ۲۰۲۶-۲۷ کچه؛ د دوکتورا لپاره تر ۴ کلونو پورې) + د تګ او راتګ یو الوتکې ټکټ + د ویزې او روغتیا بیمې (IHS) لګښتونه. د کنفرانسونو، ساحوي کار او سختۍ لپاره اضافي اختیاري مرستې هم شته.",
-          who: "د بریتانیا څخه بهر د ټولو هېوادونو اتباع، د افغانستان په ګډون. کچه: بشپړ وخت یا نیم وخت PhD، بشپړ وخت MLitt، یا یو کلن بشپړ وخت ماسټري کورس. لیسانس، MBA، MFin او PGCE پکې نه شاملېږي.",
+          overview: "ګېټس کمبریج سکالرشپ په ۲۰۰۰ کال کې د Bill & Melinda Gates Foundation په ۲۱۰ میلیونه ډالرو بسپنې سره جوړ شو او د نړۍ له تر ټولو معتبرو او سیالي‌لرونکو سکالرشپونو څخه دی. هر کال له ټولې نړۍ څخه شاوخوا ۷۰ نوي زده‌کوونکي د کمبریج پوهنتون د ماسټري او دوکتورا لپاره ټاکل کېږي. د پروګرام موخه د هغو راتلونکو مشرانو ملاتړ دی چې د نورو خلکو د ژوند ښه کولو ته ژمن وي — نو یوازې نمرې نه، ستاسو موخه او مشرتابه هم ارزول کېږي.",
+          covers: [
+            "د پوهنتون بشپړ فیس",
+            "هر کال £23,152 د ژوند لګښت لپاره (۱۲ میاشتې، د ۲۰۲۶-۲۷ کچه؛ د دوکتورا لپاره تر ۴ کلونو پورې)",
+            "د تګ او راتګ یو الوتکې ټکټ (ایکانومي کچه)",
+            "د زده‌کوونکي ویزې لګښت او د روغتیا بیمې (IHS) فیس",
+            "اختیاري اضافي مرستې: کنفرانسونه، ساحوي کار، د کورنۍ ملاتړ او د سختۍ مرسته"
+          ],
+          fundingNote: "دا بشپړ تمویل دی: فیس او د ژوند اساسي لګښتونه دواړه پوښل کېږي.",
+          who: "د بریتانیا څخه بهر د ټولو هېوادونو اتباع، د افغانستان په ګډون.",
+          eligibility: [
+            "د بریتانیا څخه بهر د هر هېواد تبعه یاست — افغانان هم شامل دي",
+            "د کمبریج بشپړ وخت یا نیم وخت PhD، بشپړ وخت MLitt، یا یو کلن بشپړ وخت ماسټري کورس ته غوښتنه کوئ",
+            "لیسانس (undergraduate)، MBA، MFin او PGCE پکې نه شاملېږي",
+            "ټاکنه د څلورو معیارونو له مخې کېږي: غوره علمي وړتیا، د کورس د ټاکلو روښانه دلیل، د نورو د ژوند ښه کولو ژمنتیا، او د مشرتابه وړتیا"
+          ],
+          documents: [
+            "د کمبریج انلاین غوښتنلیک (د فراغت غوښتنلیک پورټل له لارې)",
+            "علمي ټرانسکرېپټونه او سندونه",
+            "د دوو سپارښتونکو (referees) سپارښتنې",
+            "شخصي بیانیه، او د دوکتورا لپاره د څېړنې وړاندیز",
+            "د انګلیسي ژبې ازموینې پایله، که ستاسو کورس یې غواړي (لکه IELTS یا TOEFL)"
+          ],
+          steps: [
+            "لومړی خپل کورس د کمبریج د کورسونو په لارښود (Course Directory) کې ومومئ او د هغه کره وروستۍ نېټه وګورئ",
+            "د فراغت غوښتنلیک پورټل کې حساب جوړ کړئ او انلاین غوښتنلیک په بشپړه توګه ډک کړئ",
+            "په هماغه غوښتنلیک کې د Gates Cambridge برخه وټاکئ او د هغې پوښتنې ځواب کړئ — جلا سکالرشپ فورم نشته",
+            "اړین اسناد پورته کړئ او خپل سپارښتونکي وختي خبر کړئ، تر څو سپارښتنې یې په وخت ورسېږي",
+            "غوښتنلیک د خپل کورس تر وروستۍ نېټې (۸ ډسمبر ۲۰۲۶ یا ۶ جنوري ۲۰۲۷) مخکې وسپارئ",
+            "که شارټ‌لست شوئ، مرکې ته چمتو شئ — وروستۍ پایلې په پسرلي ۲۰۲۷ کې اعلانېږي"
+          ],
           points: [
-            "ټاکنه د څلورو معیارونو له مخې کېږي: غوره علمي وړتیا، د کورس د ټاکلو روښانه دلیل، د نورو د ژوند ښه کولو ژمنتیا، او د مشرتابه وړتیا.",
             "شاوخوا دوه پر درېیمه برخه جایزې د دوکتورا زده‌کوونکو ته ورکول کېږي — په ټول کې شاوخوا ۷۰ جایزې.",
-            "جلا غوښتنلیک نشته: غوښتنه د کمبریج د فراغت غوښتنلیک له لارې په یو ځای کېږي او هلته د Gates Cambridge برخه ټاکئ."
+            "جلا غوښتنلیک نشته: غوښتنه د کمبریج د فراغت غوښتنلیک له لارې په یو ځای کېږي."
           ],
           warn: "وروستۍ نېټه ستاسو د کورس پورې اړه لري — د خپل کورس کره نېټه د کمبریج د کورسونو په لارښود (Course Directory) کې خامخا وګورئ.",
           url: "https://www.gatescambridge.org/apply/timeline/"
@@ -326,12 +549,39 @@
           deadlineDate: null,
           deadlineText: "د کورس له مخې: ستاسو د کورس د ډسمبر یا جنوري وروستۍ نېټه — یوه واحده نېټه نشته",
           summary: "د اکسفورډ پوهنتون تر ټولو لوی سکالرشپ: په هره رشته کې ماسټري یا دوکتورا، پرته له کوم مليتي محدودیت څخه.",
-          funding: "د کورس بشپړ فیس (د کورني او بهرني دواړو کچو لپاره) + د ژوند لګښتونو لپاره کلنۍ مرسته چې په ۲۰۲۵-۲۶ کې لږ تر لږه £20,780 وه (د بشپړ وخت زده‌کوونکو لپاره). نیم وخت زده‌کوونکي د مطالعې ملاتړ مرسته ترلاسه کوي. موده یې معمولاً د فیس د مودې په اندازه ده.",
-          who: "هېڅ مليتي، استوګنې یا رشتې محدودیت نشته — افغانان هم غوښتنه کولی شي. یوازې هغه کسان چې نوي ماسټري یا DPhil کورس ته غوښتنه کوي؛ اوسني زده‌کوونکي چې په هماغه کچه دوام ورکوي او ځنډول شوي وړاندیزونه پکې نه شاملېږي.",
+          overview: "کلېرنډن فنډ د اکسفورډ پوهنتون تر ټولو لوی د فراغت سکالرشپ پروګرام دی چې په ۲۰۰۰ کال کې جوړ شو. هر کال شاوخوا ۲۰۰ نوي سکالرشپونه ورکول کېږي او اوسمهال له ۵۰ څخه زیاتو هېوادونو زده‌کوونکي پکې دي. ټاکنه یوازې د علمي غوره‌والي او استعداد پر بنسټ کېږي — مليت، رشته او مالي حالت پکې شرط نه دی. تر ټولو اسانه برخه یې دا ده چې جلا غوښتنلیک نه لري: هر څوک چې اکسفورډ ته په وخت غوښتنه وکړي، په خپله د دې سکالرشپ لپاره په پام کې نیول کېږي.",
+          covers: [
+            "د کورس بشپړ فیس — د کورني او بهرني دواړو کچو لپاره",
+            "د ژوند لګښتونو لپاره کلنۍ مرسته (په ۲۰۲۵-۲۶ کې لږ تر لږه £20,780 د بشپړ وخت زده‌کوونکو لپاره)",
+            "د نیم وخت زده‌کوونکو لپاره د مطالعې ملاتړ مرسته",
+            "د Clarendon زده‌کوونکو ټولنې غړیتوب: سیمینارونه، شبکې او کلتوري پروګرامونه"
+          ],
+          fundingNote: "موده یې معمولاً د فیس د مودې په اندازه وي، یعنې د کورس تر پایه.",
+          who: "هېڅ مليتي، استوګنې یا رشتې محدودیت نشته — افغانان هم غوښتنه کولی شي.",
+          eligibility: [
+            "هېڅ مليتي یا استوګنې محدودیت نشته — افغانان هم شامل دي",
+            "د نوي ماسټري یا DPhil کورس ته غوښتنه کوئ",
+            "اوسني زده‌کوونکي چې په هماغه کچه دوام ورکوي، پکې نه شاملېږي",
+            "ځنډول شوي (deferred) وړاندیزونه پکې نه شاملېږي",
+            "ټول بشپړ وخت او نیم وخت ماسټري او DPhil کورسونه، په هره رشته کې"
+          ],
+          documents: [
+            "د اکسفورډ د فراغت انلاین غوښتنلیک",
+            "علمي ټرانسکرېپټونه",
+            "د سپارښتونکو سپارښتنې (د کورس له مخې معمولاً دوه یا درې)",
+            "شخصي بیانیه یا د څېړنې وړاندیز (د کورس له مخې)",
+            "د انګلیسي ژبې ازموینې پایله، که کورس یې غواړي"
+          ],
+          steps: [
+            "خپل کورس د اکسفورډ په ویبپاڼه کې ومومئ او د هغه وروستۍ نېټه (ډسمبر یا جنوري) په دقت وګورئ",
+            "د فراغت انلاین غوښتنلیک په بشپړه توګه ډک کړئ",
+            "اړین اسناد پورته کړئ او سپارښتونکي مو وختي خبر کړئ",
+            "غوښتنلیک د کورس تر وروستۍ نېټې مخکې وسپارئ — د Clarendon لپاره جلا فورم نشته، په خپله په پام کې نیول کېږئ",
+            "که وټاکل شوئ، اکسفورډ به درسره پخپله اړیکه ونیسي"
+          ],
           points: [
             "جلا فورم او اضافي اسناد نشته: کله چې د اکسفورډ کورس ته په خپله وروستۍ نېټه غوښتنه وکړئ، په خپله د Clarendon لپاره په پام کې نیول کېږئ.",
-            "ټاکنه یوازې د غوره علمي وړتیا او استعداد پر بنسټ کېږي.",
-            "ټول بشپړ وخت او نیم وخت ماسټري او DPhil کورسونه، په هره رشته کې."
+            "ټاکنه یوازې د غوره علمي وړتیا او استعداد پر بنسټ کېږي."
           ],
           warn: "د ځینو کورسونو د ډسمبر نېټې د ډسمبر ۱-۲ دي او ژر تېرېږي — د خپل کورس پاڼه همدا اوس وګورئ. د جنوري نېټې لرونکي کورسونه لا پرانیستي دي.",
           url: "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon"
@@ -347,18 +597,45 @@
           deadlineDate: null,
           deadlineText: "د کورس له مخې: ستاسو د وړ کورس د ډسمبر یا جنوري وروستۍ نېټه",
           summary: "په اکسفورډ کې ماسټري د مشرتابه پروګرام سره — افغانستان په وړ هېوادونو کې دی، او د افغان ښځينه مشرانو لپاره ځانګړی نوی سکالرشپ هم پکې شامل دی.",
-          funding: "د کورس ۱۰۰٪ فیس + د ژوند لګښت لپاره لږ تر لږه £21,805 مرسته + £2,000 د سفر څخه مخکې مرسته (ویزه، سفر، روغتیا بیمه) + د مشرتابه پروګرام، لارښوونه او شبکې جوړونه.",
-          who: "د مخ پر ودې هېوادونو فارغان او مسلکي کسان؛ افغانستان په رسمي ډول په وړ هېوادونو کې دی. باید د کورس څخه وروسته خپل هېواد ته د بېرته تګ نیت ولرئ او وښيئ چې کورس ستاسو له اوږدمهاله مسلکي موخو او د عامه ژوند له ښه کولو سره څنګه تړاو لري.",
+          overview: "وایډنفېلډ-هوفمن سکالرشپ او مشرتابه پروګرام په ۲۰۱۵ کال کې جوړ شو او د مخ پر ودې هېوادونو فارغانو او مسلکي کسانو ته په اکسفورډ کې د ماسټري فرصت ورکوي. افغانستان په رسمي ډول په وړ هېوادونو کې دی. له پیسو سره یو ځای، پروګرام یو ځانګړی د مشرتابه روزنیز پروګرام، لارښوونه او د پخوانیو زده‌کوونکو شبکه هم وړاندې کوي. په همدې پروګرام کې د افغان ښځينه مشرانو لپاره ځانګړی دایمي سکالرشپ هم جوړ شوی چې لومړۍ ګټونکې به یې په سپتمبر ۲۰۲۷ کې پیل وکړي.",
+          covers: [
+            "د کورس ۱۰۰٪ فیس",
+            "د ژوند لګښت لپاره لږ تر لږه £21,805 مرسته",
+            "£2,000 د سفر څخه مخکې مرسته — ویزه، سفر او روغتیا بیمه",
+            "د مشرتابه پروګرام: روزنه، لارښوونه (mentorship) او د پخوانیو زده‌کوونکو شبکه"
+          ],
+          fundingNote: "دا بشپړ تمویل دی: فیس، د ژوند لګښت او د سفر څخه مخکې مرسته ټول پکې شامل دي.",
+          who: "د مخ پر ودې هېوادونو فارغان او مسلکي کسان؛ افغانستان په رسمي ډول په وړ هېوادونو کې دی.",
+          eligibility: [
+            "د وړ هېوادونو څخه یاست — افغانستان په رسمي لست کې دی",
+            "یوازې د پروګرام د وړ کورسونو لپاره — لکه MBA، MPP، BCL، MJur، MSc Economics for Development، MSc Global Health، MSc Migration Studies او نور لست شوي کورسونه",
+            "د کورس څخه وروسته خپل هېواد ته د بېرته تګ نیت لرئ",
+            "ښیئ چې کورس ستاسو له اوږدمهاله مسلکي موخو او د عامه ژوند له ښه کولو سره څنګه تړاو لري"
+          ],
+          documents: [
+            "د اکسفورډ د فراغت انلاین غوښتنلیک",
+            "د Weidenfeld-Hoffmann ځانګړې بیانیه (Statement) — د غوښتنلیک په هماغې نېټې پورته کېږي",
+            "علمي ټرانسکرېپټونه",
+            "د سپارښتونکو سپارښتنې",
+            "د انګلیسي ژبې ازموینې پایله، که کورس یې غواړي"
+          ],
+          steps: [
+            "لومړی وګورئ چې ستاسو غوره کورس د وړ کورسونو په لست کې دی که نه (بشپړ لست په رسمي پاڼه کې دی)",
+            "د اکسفورډ غوښتنلیک ډک کړئ او پکې Weidenfeld-Hoffmann پروګرام وټاکئ",
+            "د پروګرام ځانګړې بیانیه ولیکئ او د غوښتنلیک سره یو ځای یې پورته کړئ",
+            "غوښتنلیک د کورس تر ډسمبر یا جنوري وروستۍ نېټې مخکې وسپارئ",
+            "که شارټ‌لست شوئ، په اپرېل ۲۰۲۷ کې به انلاین مرکه وکړئ"
+          ],
           points: [
-            "یوازې د وړ کورسونو لپاره دی — لکه MBA، MPP، BCL، MJur، MSc Economics for Development، MSc Global Health، MSc Migration Studies او نور لست شوي کورسونه. د کورسونو بشپړ لست په رسمي پاڼه کې وګورئ.",
-            "ځانګړی خبر: د «افغان ښځينه مشرانو» نوی دایمي سکالرشپ په همدې پروګرام کې جوړ شوی (د شبانه بسیج-راسخ له خوا، ۲.۵ میلیونه ډالر) — لومړۍ ګټونکې به په سپتمبر ۲۰۲۷ کې پیل وکړي.",
-            "د اکسفورډ غوښتنلیک کې پروګرام وټاکئ او د Weidenfeld-Hoffmann بیانیه (Statement) هم په هماغې نېټې پورته کړئ. شارټ‌لست شوي کسان په اپرېل ۲۰۲۷ کې انلاین مرکه کوي."
+            "یوازې د وړ کورسونو لپاره دی — د کورسونو بشپړ لست په رسمي پاڼه کې وګورئ.",
+            "ځانګړی خبر: د «افغان ښځينه مشرانو» نوی دایمي سکالرشپ په همدې پروګرام کې جوړ شوی (د شبانه بسیج-راسخ له خوا، ۲.۵ میلیونه ډالر) — لومړۍ ګټونکې به په سپتمبر ۲۰۲۷ کې پیل وکړي."
           ],
           warn: "د بریتانیا حکومت اوسمهال د هغو افغانانو لپاره چې له بریتانیا څخه بهر د زده‌کوونکي ویزې غوښتنه کوي «ویزه بریک» پلي کوي؛ دا دایمي نه دی او په منظم ډول کتل کېږي. د غوښتنې څخه مخکې د Trust او اکسفورډ رسمي لارښوونې وګورئ — ویزه تضمین نه ده.",
           url: "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/weidenfeld-hoffmann-scholarships-and-leadership-programme"
         },
         {
           id: "eiffel-france",
+          type: "scholarship",
           title: "France Excellence Eiffel Scholarship 2027",
           titlePs: "د فرانسې اېفېل سکالرشپ",
           org: "Campus France — د فرانسې د بهرنیو چارو وزارت",
@@ -368,18 +645,47 @@
           deadlineDate: null,
           deadlineText: "غوښتنه د فرانسوي پوهنتون له لارې کېږي — هر پوهنتون خپله دننۍ نېټه لري (د Campus France وروستۍ نېټه ۶ جنوري ۲۰۲۷ یوازې د پوهنتونونو لپاره ده)",
           summary: "په فرانسه کې ماسټري یا دوکتورا د سخاوتمندې میاشتنۍ مرستې سره، په ۷ علمي برخو کې.",
-          funding: "ماسټري: هره میاشت €1,200؛ دوکتورا: هره میاشت €2,000 + نړیوال او ملي ترانسپورټ، بیمه، د استوګنې په موندلو کې مرسته او کلتوري فعالیتونه. پام: د پوهنتون فیس پکې نه دی شامل — دا بشپړ تمویل نه دی.",
-          who: "د فرانسې څخه بهر ټول اتباع، د افغانستان په ګډون. د ماسټري لپاره تر ۲۹ کلنۍ او د دوکتورا لپاره تر ۳۵ کلنۍ پورې. برخې: بیولوژي او روغتیا، چاپېریالي لېږد، ریاضي او ډیجیټل علوم، انجینري، تاریخ/فرانسوي ژبه او تمدن، حقوق او سیاسي علوم، اقتصاد او مدیریت.",
+          overview: "د فرانسې اېفېل سکالرشپ (France Excellence Eiffel) د فرانسې د اروپا او بهرنیو چارو وزارت پروګرام دی چې Campus France یې چلوي. موخه یې د نړۍ غوره زده‌کوونکي فرانسوي پوهنتونونو ته راجلبول دي. تر ټولو مهم ټکی: تاسو مستقیم غوښتنه نشئ کولی — یو فرانسوي پوهنتون باید ستاسو نوماندي وړاندې کړي، نو لومړی ګام د پوهنتون ټاکل او له هغه سره اړیکه ده. دوهم مهم ټکی: دا سکالرشپ سخاوتمنده میاشتنۍ مرسته درکوي خو د پوهنتون فیس نه پوښي، نو بشپړ تمویل نه دی.",
+          covers: [
+            "ماسټري: هره میاشت €1,200 مرسته (د ۱۲ څخه تر ۳۶ میاشتو پورې)",
+            "دوکتورا: هره میاشت €2,000 مرسته (۱۲، ۱۸ یا ۳۶ میاشتې)",
+            "نړیوال او دنني (د فرانسې دننه) ترانسپورټ لګښتونه",
+            "بیمه",
+            "د استوګنې په موندلو کې مرسته",
+            "کلتوري فعالیتونه"
+          ],
+          fundingNote: "پام: د پوهنتون فیس پکې نه دی شامل — دا بشپړ تمویل نه دی، میاشتنۍ مرسته ده.",
+          who: "د فرانسې څخه بهر ټول اتباع، د افغانستان په ګډون.",
+          eligibility: [
+            "د فرانسې څخه بهر تبعه یاست — افغانان هم شامل دي",
+            "د ماسټري لپاره تر ۲۹ کلونو او د دوکتورا لپاره تر ۳۵ کلونو پورې عمر لرئ",
+            "رشته مو له ۷ برخو څخه یوه ده: بیولوژي او روغتیا، چاپېریالي لېږد، ریاضي او ډیجیټل علوم، انجینري، تاریخ/فرانسوي ژبه او تمدن، حقوق او سیاسي علوم، اقتصاد او مدیریت",
+            "یو فرانسوي پوهنتون ستاسو نوماندي وړاندې کوي — مستقیمه غوښتنه Campus France ته نشته"
+          ],
+          documents: [
+            "پاسپورټ او د پېژندنې اسناد",
+            "علمي ټرانسکرېپټونه او سندونه (د اړتیا په صورت کې په فرانسوي یا انګلیسي ژباړې سره)",
+            "CV / رزومه",
+            "د هڅونې لیک (motivation letter) او د مطالعې پلان",
+            "د ژبې سند — د پروګرام له مخې فرانسوي یا انګلیسي"
+          ],
+          steps: [
+            "لومړی په فرانسه کې یو پوهنتون او پروګرام وټاکئ چې د Eiffel لپاره وړ وي",
+            "د هغه پوهنتون د نړیوالو اړیکو له دفتر سره اړیکه ونیسئ او د Eiffel نوماندۍ غوښتنه وکړئ",
+            "د پوهنتون دننۍ وروستۍ نېټه وپوښتئ — هر پوهنتون خپله نېټه لري او ډېری یې د ډسمبر په لومړیو کې وي",
+            "خپل اسناد پوهنتون ته وسپارئ؛ پوهنتون ستاسو نوماندي Campus France ته لېږي (وروستی حد: ۶ جنوري ۲۰۲۷)",
+            "پایلې د ۲۰۲۷ کال د اپرېل له ۱۲مې څخه اعلانېږي؛ زده‌کړې د ۲۰۲۷ کال د سپتمبر له ۱ څخه تر نومبر ۳۰ پورې پیلېږي او ځنډول یې ممکن نه دي"
+          ],
           points: [
             "تاسو مستقیم Campus France ته غوښتنه نشئ کولی — یوازې فرانسوي پوهنتون ستاسو نوماندي وړاندې کولی شي.",
-            "د ماسټري موده ۱۲-۳۶ میاشتې او د دوکتورا ۱۲، ۱۸ یا ۳۶ میاشتې ده.",
-            "پایلې د ۲۰۲۷ کال د اپرېل له ۱۲مې څخه اعلانېږي؛ زده‌کړې د ۲۰۲۷ کال د سپتمبر له ۱ څخه تر نومبر ۳۰ پورې پیلېږي او ځنډول یې ممکن نه دي."
+            "د ماسټري موده ۱۲-۳۶ میاشتې او د دوکتورا ۱۲، ۱۸ یا ۳۶ میاشتې ده."
           ],
           warn: "د ډېرو پوهنتونونو دننۍ نېټې لا دمخه تېرې شوې، خو ځینې لا د ډسمبر په لومړیو کې پرانیستې وې — همدا نن له خپل غوره شوي پوهنتون سره اړیکه ونیسئ او د هغوی نېټه وپوښتئ. ۶ جنوري د زده‌کوونکو نېټه نه ده!",
           url: "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program"
         },
         {
           id: "erasmus-mundus",
+          type: "scholarship",
           title: "Erasmus Mundus Joint Masters 2027",
           titlePs: "اېراسموس مونډس ګډه ماسټري",
           org: "اروپايي ټولنه — Erasmus+",
@@ -389,17 +695,105 @@
           deadlineDate: null,
           deadlineText: "د پروګرام له مخې توپیر لري — ډېری یې د جنوري/فبروري ۲۰۲۷ په شاوخوا کې؛ زده‌کړې په سپتمبر ۲۰۲۷ کې پیلېږي",
           summary: "په لږ تر لږه دوو اروپايي هېوادونو کې ګډه ماسټري وکړئ — هر پروګرام خپل سکالرشپ او خپله وروستۍ نېټه لري.",
-          funding: "د اېراسموس مونډس سکالرشپونه د ګډون لګښتونه او میاشتنۍ مرسته پوښي (د پروګرام له مخې). په یوه پروګرام کې په څو هېوادونو کې زده‌کړه کوئ او ګډه یا څوګونې ډیګري ترلاسه کوئ.",
-          who: "د نړۍ له ټولو هېوادونو څخه د لیسانس فارغان، د افغانستان په ګډون. هر ګډ پروګرام خپل شرطونه لري — د خپلې رشتې پروګرام په کتلاګ کې ومومئ او شرطونه یې په دقت ولولئ.",
+          overview: "اېراسموس مونډس ګډې ماسټري (Erasmus Mundus Joint Masters) د اروپايي ټولنې هغه پروګرامونه دي چې د څو هېوادونو پوهنتونونه یې په ګډه وړاندې کوي. تاسو په لږ تر لږه دوو اروپايي هېوادونو کې زده‌کړه کوئ او په پای کې ګډه یا څوګونې ډیګري ترلاسه کوئ. په کتلاګ کې په لسګونو پروګرامونه په بېلابېلو رشتو کې شته — هر پروګرام خپل سکالرشپ، خپل شرطونه او خپله وروستۍ نېټه لري، نو لومړی ګام د خپلې رشتې پروګرام موندل دي.",
+          covers: [
+            "د ګډون لګښتونه (د پروګرام فیسونه)",
+            "میاشتنۍ مرسته د ژوند او سفر لګښتونو لپاره (د پروګرام له مخې)",
+            "په څو اروپايي هېوادونو کې د زده‌کړې فرصت",
+            "ګډه یا څوګونې ډیګري له اروپايي پوهنتونونو څخه"
+          ],
+          fundingNote: "د سکالرشپ کره اندازه او پوښښ د هر پروګرام له مخې توپیر لري — د خپل پروګرام په پاڼه کې یې وګورئ.",
+          who: "د نړۍ له ټولو هېوادونو څخه د لیسانس فارغان، د افغانستان په ګډون.",
+          eligibility: [
+            "د لیسانس سند لرئ یا د لیسانس د وروستي کال زده‌کوونکي یاست",
+            "د نړۍ له ټولو هېوادونو څخه غوښتنه کېدای شي — افغانستان هم پکې دی",
+            "هر پروګرام خپل ځانګړي شرطونه لري (رشته، د ژبې کچه، کله ناکله کاري تجربه) — د خپل پروګرام پاڼه په دقت ولولئ"
+          ],
+          documents: [
+            "د لیسانس سند او ټرانسکرېپټ",
+            "CV (معمولاً په Europass بڼه)",
+            "د هڅونې لیک (motivation letter)",
+            "د سپارښتنې لیکونه (معمولاً دوه)",
+            "د انګلیسي ژبې سند (لکه IELTS یا TOEFL) — د پروګرام له مخې",
+            "د پاسپورټ کاپي"
+          ],
+          steps: [
+            "د Erasmus Mundus په رسمي کتلاګ کې د خپلې رشتې پروګرامونه ومومئ",
+            "د هر پروګرام خپله رسمي پاڼه پرانیزئ او شرطونه او وروستۍ نېټه یې په دقت ولولئ",
+            "اړین اسناد چمتو کړئ — د ژبې سند او سپارښتنې لیکونه وختي پیل کړئ، ځکه وخت نیسي",
+            "د پروګرام په خپله پاڼه کې انلاین غوښتنه وکړئ (ډېری نېټې د ۲۰۲۷ کال په جنوري او فبروري کې دي)",
+            "که څو پروګرامونو ته غوښتنه کوئ، د هر یوه اصول وګورئ — ځینې پروګرامونه د غوښتنو شمېر محدودوي"
+          ],
           points: [
-            "هر پروګرام ته جلا غوښتنه کېږي او هر یو خپله وروستۍ نېټه لري — ډېری نېټې د ۲۰۲۷ کال په جنوري او فبروري کې دي.",
+            "هر پروګرام ته جلا غوښتنه کېږي او هر یو خپله وروستۍ نېټه لري.",
             "په یوه پروګرام کې معمولاً تر ۳ پورې هېوادونو کې زده‌کړه کوئ.",
             "دا فرصت لومړی زموږ په ټیلیګرام چینل کې خپور شو — د هر پروګرام تازه نېټې هلته هم شریکېږي."
           ],
           warn: null,
           url: "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/erasmus-mundus"
+        },
+        {
+          id: "peo-ips",
+          type: "scholarship",
+          womenOnly: true,
+          title: "P.E.O. International Peace Scholarship 2027-28",
+          titlePs: "د P.E.O. نړیوال سولې سکالرشپ — یوازې ښځو لپاره",
+          org: "P.E.O. Sisterhood — امریکا",
+          country: "usa", countryLabel: "امریکا او کاناډا",
+          level: "both", levelLabel: "ماسټري او دوکتورا",
+          fundingType: "partial", fundingLabel: "تر $12,500 مرسته",
+          deadlineDate: "2026-12-15",
+          deadlineText: "۱۵ ډسمبر ۲۰۲۶ — د وړتیا فورم (Eligibility Form) وروستۍ نېټه",
+          summary: "د امریکا یا کاناډا په پوهنتون کې د فراغت زده‌کړو لپاره د نړیوالو ښځو ځانګړی سکالرشپ — د مالي اړتیا پر بنسټ تر $12,500 پورې مرسته.",
+          overview: "د P.E.O. نړیوال سولې سکالرشپ فنډ (International Peace Scholarship Fund) په ۱۹۴۹ کال کې جوړ شو او له هغه وخت راهیسې یې د نړۍ له زرګونو ښځو سره د فراغت زده‌کړو کې مرسته کړې ده. بنسټ یې دا باور دی چې زده‌کړه د سولې لار ده: ګټونکې ښځې له زده‌کړو وروسته خپل هېواد ته ستنېږي او هلته مثبت بدلون راولي. دا زموږ په لست کې ځانګړی سکالرشپ دی چې یوازې ښځو ته ځانګړی شوی، او افغانې ښځې ورته په بشپړه توګه وړ دي.",
+          covers: [
+            "تر $12,500 پورې مرسته د یوه اکاډمیک کال لپاره (د ښودل شوې مالي اړتیا پر بنسټ)",
+            "د فیس، کتابونو او ژوند لګښتونو په یوه برخه کې مرسته",
+            "د یوه بل کال لپاره د نوي کولو (renewal) امکان، د پروګرام له اصولو سره سم"
+          ],
+          fundingNote: "دا مرسته د ټولو لګښتونو د پوښلو لپاره نه ده — په غوښتنلیک کې باید خپلې نورې مالي سرچینې (کورنۍ مرسته، نور سکالرشپونه، د پوهنتون مرستې) هم وښیئ.",
+          who: "یوازې ښځې چې د امریکا او کاناډا څخه بهر وي — افغانې ښځې غوښتنه کولی شي.",
+          eligibility: [
+            "ښځه یاست او د امریکا یا کاناډا څخه بهر هېواد تبعه یاست (د امریکا یا کاناډا تابعیت یا دايمي استوګنه نه لرئ)",
+            "د امریکا یا کاناډا په یوه منل شوي (accredited) پوهنتون کې د بشپړ وخت فراغت زده‌کړو (ماسټري یا دوکتورا) لپاره وړ یاست یا شاملې شوې یاست",
+            "لږ تر لږه یو بشپړ کال درسونه مو پاتې دي او ټول اکاډمیک کال به په هغه هېواد کې په زده‌کړو بوخت یاست",
+            "د زده‌کړو وروسته خپل هېواد ته ستنېږئ، تر څو هلته مثبت اغېز ولرئ او سوله وده ومومي",
+            "مالي اړتیا مو ښودلی شئ",
+            "د Cottey College نړیوالې زده‌کوونکې هم وړ دي"
+          ],
+          documents: [
+            "د وړتیا انلاین فورم (Eligibility Form) — لومړی او تر ټولو مهم ګام",
+            "د پوهنتون د منل کېدو ثبوت (د بشپړ غوښتنلیک په پړاو کې)",
+            "د لګښتونو بودیجه او د نورو مالي سرچینو لست",
+            "دوې سپارښتنې (recommendations)",
+            "ټرانسکرېپټ، که لرئ",
+            "خپل هېواد ته د بېرته تګ لاسلیک شوې ژمنه (په بشپړ غوښتنلیک کې)"
+          ],
+          steps: [
+            "د P.E.O. په رسمي پاڼه کې حساب جوړ کړئ او د وړتیا فورم د ۲۰۲۶ کال د ډسمبر تر ۱۵مې پورې وسپارئ — له دې نېټې وروسته غوښتنه نه منل کېږي",
+            "که وړتیا مو تایید شوه، بشپړ غوښتنلیک به درته پرانیستل شي",
+            "خپل اسناد چمتو کړئ: د منل کېدو لیک، بودیجه، سپارښتنې او ټرانسکرېپټ",
+            "بشپړ غوښتنلیک وسپارئ — که لا په پوهنتون کې شاملې یاست، وروستۍ نېټه ۱ فبروري ۲۰۲۷ ده؛ که لا نه یاست شاملې شوې، ۱۵ مارچ ۲۰۲۷ ده",
+            "پایلې د ۲۰۲۷ کال په مې میاشت کې اعلانېږي"
+          ],
+          points: [
+            "لومړی ګام یوازې د وړتیا فورم دی: هر کال د سپتمبر له ۱۵ څخه د ډسمبر تر ۱۵ پورې سپارل کېږي.",
+            "مرسته د مالي اړتیا پر بنسټ ورکول کېږي او تر ټولو زیاته اندازه یې $12,500 ده."
+          ],
+          warn: "وروستۍ نېټه ډېره نږدې ده: د وړتیا فورم باید د ۲۰۲۶ کال د ډسمبر تر ۱۵مې وسپارل شي — همدا نن پیل وکړئ، ځکه له دې ګام پرته بشپړ غوښتنلیک نشئ سپارلی.",
+          url: "https://www.peointernational.org/educational-support/international-peace-scholarship-fund/eligibility-and-application-process/"
         }
       ];
+
+      var TYPES = {
+        scholarship: "سکالرشپ",
+        fellowship: "فیلوشپ",
+        conference: "کنفرانس",
+        internship: "انټرنشپ / روزنه",
+        job: "دنده"
+      };
+      function typeOf(s) { return s.type || "scholarship"; }
+      function typeLabel(s) { return TYPES[typeOf(s)] || "سکالرشپ"; }
 
       var PS_DIGITS = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
       function psNum(n) { return String(n).replace(/[0-9]/g, function (d) { return PS_DIGITS[+d]; }); }
@@ -422,13 +816,17 @@
       }
 
       function badge(text, cls) { return '<span class="badge ' + cls + '">' + text + "</span>"; }
+      function liItems(arr) { return (arr || []).map(function (x) { return "<li>" + x + "</li>"; }).join(""); }
 
       var grid = document.getElementById("grid");
       var empty = document.getElementById("empty");
+      var emptyTitle = document.getElementById("empty-title");
+      var emptyText = document.getElementById("empty-text");
       var resultCount = document.getElementById("result-count");
       var searchInput = document.getElementById("search");
       var levelSelect = document.getElementById("level");
       var activeCountry = "all";
+      var activeCat = "all";
 
       function sortedList() {
         return SCHOLARSHIPS.slice().sort(function (a, b) {
@@ -438,14 +836,21 @@
         });
       }
 
+      function levelMatches(s, level) {
+        if (level === "all") return true;
+        if (level === "both") return s.level === "both";
+        return s.level === level || s.level === "both";
+      }
+
       function render() {
         var q = searchInput.value.trim().toLowerCase();
         var level = levelSelect.value;
         var list = sortedList().filter(function (s) {
+          if (activeCat !== "all" && typeOf(s) !== activeCat) return false;
           if (activeCountry !== "all" && s.country !== activeCountry) return false;
-          if (level !== "all" && s.level !== level) return false;
+          if (!levelMatches(s, level)) return false;
           if (q) {
-            var hay = (s.title + " " + s.titlePs + " " + s.org + " " + s.countryLabel + " " + s.summary).toLowerCase();
+            var hay = (s.title + " " + s.titlePs + " " + s.org + " " + s.countryLabel + " " + typeLabel(s) + " " + s.summary).toLowerCase();
             if (hay.indexOf(q) === -1) return false;
           }
           return true;
@@ -455,23 +860,35 @@
           var cd = countdownInfo(s);
           var card = document.createElement("article");
           card.className = "card";
+          var badgesHtml = badge(typeLabel(s), "badge-country") + badge(s.countryLabel, "badge-level") + badge(s.levelLabel, "badge-level") +
+            badge(s.fundingLabel, s.fundingType === "full" ? "badge-full" : "badge-partial");
+          if (s.womenOnly) badgesHtml += badge("یوازې ښځو لپاره", "badge-women");
           card.innerHTML =
             '<div class="card-top"><div><h3>' + s.titlePs + '</h3><div class="org">' + s.org + "</div></div>" +
             '<span class="countdown ' + cd.cls + '">' + cd.text + "</span></div>" +
-            '<div class="badges">' + badge(s.countryLabel, "badge-country") + badge(s.levelLabel, "badge-level") +
-            badge(s.fundingLabel, s.fundingType === "full" ? "badge-full" : "badge-partial") + "</div>" +
+            '<div class="badges">' + badgesHtml + "</div>" +
             '<p class="summary">' + s.summary + "</p>" +
             "<dl>" +
             "<div><dt>وروستۍ نېټه</dt><dd>" + s.deadlineText + "</dd></div>" +
-            "<div><dt>تمویل</dt><dd>" + (s.fundingType === "full" ? "بشپړ — فیس او د ژوند لګښت" : "میاشتنۍ مرسته — فیس نه دی شامل") + "</dd></div>" +
+            "<div><dt>تمویل</dt><dd>" + (s.fundingType === "full" ? "بشپړ — فیس او د ژوند لګښت" : s.fundingLabel) + "</dd></div>" +
             "</dl>" +
             '<div class="card-foot"><button class="btn btn-teal details-btn" data-id="' + s.id + '">بشپړ جزئیات</button>' +
             '<a class="official-link" href="' + s.url + '" target="_blank" rel="noopener">رسمي پاڼه' +
             '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>';
           grid.appendChild(card);
         });
-        empty.hidden = list.length > 0;
-        grid.style.display = list.length ? "" : "none";
+        var hasResults = list.length > 0;
+        empty.hidden = hasResults;
+        grid.style.display = hasResults ? "" : "none";
+        if (!hasResults) {
+          if (activeCat !== "all") {
+            emptyTitle.textContent = "په «" + (TYPES[activeCat] || "") + "» کټګورۍ کې اوس مهال هېڅ فرصت نشته.";
+            emptyText.textContent = "نوي فرصتونه هره ورځ دلته او زموږ په ټیلیګرام چینل کې خپرېږي — ژر بېرته وګورئ، یا بله کټګوري وټاکئ.";
+          } else {
+            emptyTitle.textContent = "هېڅ فرصت ونه موندل شو.";
+            emptyText.textContent = "لټون یا فلټر بدل کړئ — یا زموږ ټیلیګرام چینل کې نوي فرصتونه وګورئ، هلته هره ورځ تازه فرصتونه خپرېږي.";
+          }
+        }
         resultCount.textContent = psNum(list.length) + " فرصتونه ښودل کېږي";
         var btns = grid.querySelectorAll(".details-btn");
         for (var i = 0; i < btns.length; i++) {
@@ -480,21 +897,36 @@
       }
 
       var dialog = document.getElementById("detail");
+      function factItem(label, value) {
+        return '<div><span class="fact-label">' + label + '</span><span class="fact-value">' + value + "</span></div>";
+      }
       function openDetail(id) {
         var s = null;
         for (var i = 0; i < SCHOLARSHIPS.length; i++) if (SCHOLARSHIPS[i].id === id) s = SCHOLARSHIPS[i];
         if (!s) return;
         var cd = countdownInfo(s);
-        document.getElementById("d-badges").innerHTML =
-          badge(s.countryLabel, "badge-country") + badge(s.levelLabel, "badge-level") +
-          badge(s.fundingLabel, s.fundingType === "full" ? "badge-full" : "badge-partial") +
-          '<span class="countdown ' + cd.cls + '">' + cd.text + "</span>";
+        var badgesHtml = badge(typeLabel(s), "badge-country") + badge(s.countryLabel, "badge-country") + badge(s.levelLabel, "badge-level") +
+          badge(s.fundingLabel, s.fundingType === "full" ? "badge-full" : "badge-partial");
+        if (s.womenOnly) badgesHtml += badge("یوازې ښځو لپاره", "badge-women");
+        badgesHtml += '<span class="countdown ' + cd.cls + '">' + cd.text + "</span>";
+        document.getElementById("d-badges").innerHTML = badgesHtml;
         document.getElementById("d-title").textContent = s.titlePs;
         document.getElementById("d-org").textContent = s.title + " — " + s.org;
-        document.getElementById("d-funding").textContent = s.funding;
-        document.getElementById("d-who").textContent = s.who;
-        document.getElementById("d-points").innerHTML = s.points.map(function (p) { return "<li>" + p + "</li>"; }).join("");
+        document.getElementById("d-facts").innerHTML =
+          factItem("کټګوري", typeLabel(s)) +
+          factItem("هېواد / سیمه", s.countryLabel) +
+          factItem("کچه", s.levelLabel) +
+          factItem("تمویل", s.fundingLabel) +
+          factItem("وروستۍ نېټه", s.deadlineText);
+        document.getElementById("d-overview").textContent = s.overview || s.summary;
+        document.getElementById("d-covers").innerHTML = liItems(s.covers);
+        document.getElementById("d-funding-note").textContent = s.fundingNote || "";
+        document.getElementById("d-who").textContent = s.who || "";
+        document.getElementById("d-elig").innerHTML = liItems(s.eligibility);
+        document.getElementById("d-docs").innerHTML = liItems(s.documents);
+        document.getElementById("d-steps").innerHTML = liItems(s.steps);
         document.getElementById("d-deadline").textContent = s.deadlineText;
+        document.getElementById("d-points").innerHTML = liItems(s.points);
         var warnBox = document.getElementById("d-warn");
         if (s.warn) { warnBox.hidden = false; document.getElementById("d-warn-text").textContent = "⚠ " + s.warn; }
         else warnBox.hidden = true;
@@ -505,6 +937,15 @@
       document.getElementById("d-close").addEventListener("click", function () { dialog.close(); });
       dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
 
+      var catChips = document.querySelectorAll(".cat-chip");
+      catChips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          catChips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          chip.setAttribute("aria-pressed", "true");
+          activeCat = chip.getAttribute("data-cat");
+          render();
+        });
+      });
       var chips = document.querySelectorAll(".chip");
       chips.forEach(function (chip) {
         chip.addEventListener("click", function () {
